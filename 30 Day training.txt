@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Young Life Leader Training</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React and Babel for the interactive parts -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #96C93D; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Data Structure with all your specific training text
+        const DATA = {
+            overview: {
+                hero: `Thank you so much for saying "Yes!" to what the Lord is putting on your heart. We are grateful for you!\n\nThe mission of Young Life is "Introducing adolescents to Jesus Christ and helping them grow in their faith."\n\nThis will be a kick start to your training in how to live that out. There are other resources that will go further in, but this will give you a good primer to get start with.`,
+                pillars: [
+                    { icon: 'users', t: 'Relational Ministry', d: 'Entering the world of teenagers on their turf—at games, schools, and coffee shops.' },
+                    { icon: 'zap', t: 'Shared Life', d: 'Building deep, lasting friendships that reflect the radical love of Christ.' },
+                    { icon: 'shield', t: 'Faithful Guidance', d: 'Mentoring students as they navigate the complexities of identity and faith.' }
+                ]
+            },
+            week1: {
+                title: 'Christ',
+                intro: 'Young Life began when our founder, Jim Rayburn, sat in his studies and wept for students who didn\'t know the depth of Jesus’ redemptive love. That same love is what compels us to go to the schools today. We believe that before we can show His love to others, we must experience it ourselves. In our ministry, Christ always comes first because we cannot give away what we do not possess; our leadership is simply the overflow of our own intimacy with Him.',
+                example: { v: '“But Jesus often withdrew to lonely places and prayed.”', ref: 'Luke 5:15–16', p: 'If the Son of God prioritized time alone with the Father to sustain His mission, how much more do we? We invite you to make space—away from the noise of schedules and phones—to let the Lord speak to you, shape you, and renew your heart.' },
+                walk: [
+                    { id: 'devotion', t: 'Personal Devotion', d: 'Stay connected to the Vine daily. Whether through studying scripture, journaling, or using a devotional, make being with Jesus your first priority.', s: 'Contact midvalleymetroyl@gmail.com for recommendations.' },
+                    { id: 'prayer', t: 'The Power of Prayer', d: 'Some things only happen through prayer (Mark 9:29). It is how we deepen our dependence on God and invite His power into the schools.', s: 'Find a rhythm of prayer that keeps you centered.' },
+                    { id: 'community', t: 'Rooted in Community', d: 'This walk was never meant to be done alone. Stay rooted in a local church or small group.', s: 'Salem is full of communities following Jesus together.' }
+                ],
+                mission: 'Schedule a time to go to a local school or student hangout for contact work with another leader. Meet 3 kids and learn something about them (hobbies, sports, interests) and write their names down on your prayer sheet.'
+            },
+            week2: {
+                title: 'Contact Work',
+                intro: 'Contact Work is the very heart of Young Life because it mirrors the way Jesus entered our world to be with us. Without it, the mission loses its core. We reveal the person of Christ (John 1:14) by going to the places where kids live their lives—the lunches, the performances, and the bleachers. By showing up consistently, we earn the right to be heard. Kids today are searching for meaning, purpose, and love; we pursue them not to "get them to club," but to understand their perspective and care for them regardless of their response to faith. There is no greater privilege than helping a friend make a personal decision about Christ, and that journey always begins when we step onto their turf.',
+                levels: [
+                    { id: 'seen', icon: 'eye', t: 'Being Seen', d: 'Sometimes the most important thing you can do is simply be present. Your consistent presence in the lunchroom or at games shows you care even before a word is spoken.' },
+                    { id: 'talking', icon: 'message-square', t: 'Talking With', d: 'This is where actual conversations begin. In these moments, make the kid the expert—ask about what they love, stay curious, and listen carefully.' },
+                    { id: 'doing', icon: 'coffee', t: 'Doing Something With', d: 'Once a relationship forms, move beyond the school grounds. Grab coffee, get food, or play a game of basketball. This works especially well in small groups.' },
+                    { id: 'sharing', icon: 'zap', t: 'Sharing Jesus With', d: 'Once trust is built, you can learn about their faith. Listen to their questions and where they are with Jesus, remembering that it is the Spirit who changes hearts.' }
+                ],
+                identity: 'In every interaction, remember that "everything speaks." How you treat teachers, administrators, and other adults communicates the love of Jesus just as much as your time with the students. While we want to be approachable, we are not trying to "fit in" or act like one of the kids. You are an adult role model and a messenger of grace. Adopt a “There you are” mentality instead of a “Here I am” one—focusing entirely on the person in front of you.',
+                fear: { v: '“Greater is He who is in you than he who is in the world” (1 John 4:4).', p: 'Jesus sent His disciples out in pairs for a reason, so go with another leader—especially if it is your first time. Remind yourself that kids are longing for real, caring relationships; you just need to be a good listener who shows genuine interest.' },
+                memory: { ref: 'John 1:14', v: '“The Word became flesh and made his dwelling among us. We have seen his glory, the glory of the one and only Son, who came from the Father, full of grace and truth.”' },
+                mission: 'Schedule a specific time this week to go to a student hangout for contact work with another leader. Focus on being a good listener and reveal the person of Christ through your presence.'
+            },
+            week3: {
+                title: 'The 4 Questions',
+                intro: 'While the 5 C’s are the mechanics of Young Life, the 4 Questions are the heartbeat. They ensure we remain "Incarnational"—following the example of Jesus, who didn\'t wait for us to come to Him but entered our world.',
+                qs: [
+                    { id: 'q1', t: '1. Have you been with Jesus?', d: 'Ministry flows from intimacy, not effort. Without a heart rooted in His love, we lack the courage to last.' },
+                    { id: 'q2', t: '2. Are you praying for students by name?', d: 'We talk to God about kids before we talk to kids about God. Young Life began in 1941 because of a small prayer group.' },
+                    { id: 'q3', t: '3. Are you going into their world?', d: 'Jesus didn\'t set up a booth; He walked through towns. We leave our comfort zones to enter their turf—lunches, games, and practices.' },
+                    { id: 'q4', t: '4. Are you taking someone with you?', d: 'Ministry is a team sport. This is two-sided: moving with your team and bringing students into your life.' }
+                ],
+                memory: { ref: 'Acts 4:13', v: '“Now when they saw the boldness of Peter and John, and perceived that they were uneducated, common men, they were astonished. And they recognized that they had been with Jesus.”' },
+                mission: 'Schedule a time to do contact work specifically with your team leader or a partner. Practicing the fourth question: "Are you taking someone with you?"'
+            },
+            week4: {
+                title: 'Club & Campaigners',
+                club: { h: 'Club: A Party with a Purpose', why: 'Club is a "party with a purpose." It is a high-energy celebration of relationships built during Contact Work, designed for the kid who has no idea who Jesus is... yet.', showUp: ['10x Rule: Be 10x more enthusiastic than you feel.', 'No-Huddle Rule: Avoid hanging out with leaders. Sit with a kid.', 'Be Early: Be ready the moment the first student walks in.', 'After-Club: Plan to stay for connection.'] },
+                camp: { h: 'Campaigners: Small Group', why: 'If Club is the "big party," Campaigners is the "small group." The purpose is Inward (growing with Jesus) and Outward (learning to reach their school).', care: ['Community', 'Adventure', 'Responsibility', 'Education'], showUp: ['Be a Facilitator: You don’t need all the answers.', 'Pray by Name: Pray for each student before arriving.', 'Lean In: Connect with your Team Leader to see where to help.'] },
+                memory: { ref: '2 Timothy 2:2', v: '“And the things you have heard me say in the presence of many witnesses, entrust to reliable people who will also be qualified to teach others.”' },
+                mission: 'Schedule one final time this week to do contact work with your team leader. Discuss the "Transition" in Club and pray for names on your sheet to join a Campaigners group.'
+            }
+        };
+
+        const Icon = ({ name, size = 20, className = "" }) => {
+            useEffect(() => { lucide.createIcons(); }, [name]);
+            return <i data-lucide={name} style={{width: size, height: size}} className={className}></i>;
+        };
+
+        const App = () => {
+            const [activeTab, setActiveTab] = useState('overview');
+            const [checks, setChecks] = useState({ week1: {}, week2: {}, week3: {}, week4: {} });
+            const [progress, setProgress] = useState({ week1: 0, week2: 0, week3: 0, week4: 0 });
+
+            const toggle = (week, key, total) => {
+                const newChecks = { ...checks[week], [key]: !checks[week][key] };
+                const count = Object.values(newChecks).filter(v => v).length;
+                setChecks(prev => ({ ...prev, [week]: newChecks }));
+                setProgress(prev => ({ ...prev, [week]: Math.round((count / total) * 100) }));
+            };
+
+            const Card = ({ title, children, checked, onToggle, icon }) => (
+                <div className={`p-6 rounded-3xl border transition-all ${checked ? 'bg-[#96C93D]/10 border-[#96C93D]' : 'bg-white border-slate-100 shadow-sm'}`}>
+                    <div className="flex justify-between items-start mb-2">
+                        <div className="flex items-center gap-2">
+                            {icon && <Icon name={icon} className="text-[#003359]" />}
+                            <h3 className="font-black text-[#003359]">{title}</h3>
+                        </div>
+                        <button onClick={onToggle} className={`w-6 h-6 rounded flex items-center justify-center border-2 ${checked ? 'bg-[#96C93D] border-[#96C93D] text-[#003359]' : 'border-slate-200 text-transparent'}`}>
+                            <Icon name="check" size={14} />
+                        </button>
+                    </div>
+                    {children}
+                </div>
+            );
+
+            const renderContent = () => {
+                if (activeTab === 'overview') return (
+                    <div className="space-y-12 animate-in fade-in">
+                        <div className="relative overflow-hidden bg-[#003359] rounded-3xl p-8 md:p-12 text-white shadow-2xl border-b-4 border-[#96C93D]">
+                            <div className="relative z-10 max-w-2xl">
+                                <div className="flex items-center gap-2 mb-6"><div className="bg-[#96C93D] p-1.5 rounded-lg"><Icon name="heart" className="text-[#003359] fill-current" /></div><span className="text-[#96C93D] text-sm font-bold uppercase tracking-widest">Every Kid. Everywhere. For Eternity.</span></div>
+                                <h2 className="text-4xl md:text-5xl font-black mb-6 leading-tight italic">Young<span className="text-[#96C93D]">life</span> Leader Training</h2>
+                                <p className="text-lg text-slate-200 mb-8 whitespace-pre-wrap leading-relaxed">{DATA.overview.hero}</p>
+                                <button onClick={() => setActiveTab('week1')} className="flex items-center gap-3 bg-[#96C93D] text-[#003359] px-8 py-4 rounded-2xl font-black hover:bg-white transition-all">Start Journey <Icon name="arrow-right" /></button>
+                            </div>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            {DATA.overview.pillars.map((p, i) => (
+                                <div key={i} className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm">
+                                    <Icon name={p.icon} className="text-[#96C93D] mb-6" size={32} />
+                                    <h3 className="text-xl font-black mb-3 text-[#003359]">{p.t}</h3>
+                                    <p className="text-slate-600 text-sm">{p.d}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                );
+
+                if (activeTab === 'week1') return (
+                    <div className="space-y-8 animate-in fade-in">
+                        <div className="bg-white p-8 rounded-3xl border-t-8 border-[#96C93D] shadow-sm">
+                            <h2 className="text-3xl font-black text-[#003359] mb-4">Christ: The Source and the Center</h2>
+                            <p className="text-slate-600 leading-relaxed italic border-l-4 border-[#96C93D] pl-4">{DATA.week1.intro}</p>
+                        </div>
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <div className="bg-[#003359] rounded-3xl p-8 text-white relative">
+                                <h4 className="text-[#96C93D] text-xs font-black uppercase mb-4">The Example</h4>
+                                <p className="text-xl italic mb-4">{DATA.week1.example.v}</p>
+                                <p className="text-[#96C93D] font-bold text-sm mb-6">— {DATA.week1.example.ref}</p>
+                                <p className="text-slate-300 text-sm leading-relaxed">{DATA.week1.example.p}</p>
+                            </div>
+                            <div className="space-y-4">
+                                {DATA.week1.walk.map(item => (
+                                    <Card key={item.id} title={item.t} checked={checks.week1[item.id]} onToggle={() => toggle('week1', item.id, 4)}>
+                                        <p className="text-slate-600 text-xs mb-2">{item.d}</p>
+                                        <p className="text-[#003359]/70 text-[10px] font-bold italic">{item.s}</p>
+                                    </Card>
+                                ))}
+                            </div>
+                        </div>
+                        <div className="bg-white rounded-3xl p-8 border-4 border-dashed border-[#96C93D]/30">
+                           <h4 className="text-2xl font-black text-[#003359] mb-4">Mission Assignment</h4>
+                           <p className="text-slate-600 mb-6 italic">{DATA.week1.mission}</p>
+                           <button onClick={() => toggle('week1', 'assignment', 4)} className={`w-full py-4 rounded-2xl font-black transition-all ${checks.week1.assignment ? 'bg-[#96C93D] text-[#003359]' : 'bg-[#003359] text-white'}`}>Mission Complete</button>
+                        </div>
+                    </div>
+                );
+
+                if (activeTab === 'week2') return (
+                    <div className="space-y-8">
+                        <div className="bg-white p-8 rounded-3xl border-t-8 border-[#96C93D] shadow-sm">
+                            <h2 className="text-3xl font-black text-[#003359] mb-4">Contact Work</h2>
+                            <p className="text-slate-600 text-sm leading-relaxed">{DATA.week2.intro}</p>
+                            <button onClick={() => toggle('week2', 'why', 7)} className={`mt-6 w-full py-2 rounded-xl text-xs font-black border-2 ${checks.week2.why ? 'bg-[#96C93D] border-[#96C93D] text-[#003359]' : 'border-slate-200'}`}>Read The Mission</button>
+                        </div>
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <div className="space-y-4">
+                                <h4 className="text-[#003359] font-black uppercase text-xs italic">Four Levels of Presence</h4>
+                                {DATA.week2.levels.map(l => (
+                                    <div key={l.id} className="bg-white p-5 rounded-2xl border flex gap-4">
+                                        <div className="w-10 h-10 rounded-xl bg-[#003359] text-[#96C93D] flex items-center justify-center shrink-0"><Icon name={l.icon} /></div>
+                                        <div><h5 className="font-black text-[#003359] text-sm">{l.t}</h5><p className="text-slate-500 text-[11px]">{l.d}</p></div>
+                                    </div>
+                                ))}
+                                <button onClick={() => toggle('week2', 'levels', 7)} className={`w-full py-3 rounded-xl text-xs font-black border-2 ${checks.week2.levels ? 'bg-[#96C93D] border-[#96C93D] text-[#003359]' : 'border-slate-100'}`}>Deepen My Presence</button>
+                            </div>
+                            <div className="space-y-6">
+                                <Card title="The Identity of a Leader" icon="user-check" checked={checks.week2.identity} onToggle={() => toggle('week2', 'identity', 7)}>
+                                    <p className="text-slate-600 text-xs leading-relaxed">{DATA.week2.identity}</p>
+                                </Card>
+                                <Card title="Moving Past Fear" icon="shield" checked={checks.week2.fear} onToggle={() => toggle('week2', 'fear', 7)}>
+                                    <p className="text-slate-600 text-xs mb-2 italic">{DATA.week2.fear.v}</p>
+                                    <p className="text-slate-500 text-[11px]">{DATA.week2.fear.p}</p>
+                                </Card>
+                            </div>
+                        </div>
+                        <div className="bg-[#003359] rounded-3xl p-8 text-white">
+                            <h4 className="text-[#96C93D] text-xs font-black uppercase mb-4">Memory Verse</h4>
+                            <p className="text-xl italic mb-4">{DATA.week2.memory.v}</p>
+                            <p className="text-[#96C93D] font-bold text-sm mb-6">— {DATA.week2.memory.ref}</p>
+                            <button onClick={() => toggle('week2', 'memory', 7)} className={`w-full py-4 rounded-2xl font-black ${checks.week2.memory ? 'bg-[#96C93D] text-[#003359]' : 'bg-white/10'}`}>Memorized</button>
+                        </div>
+                        <div className="bg-white rounded-3xl p-8 border-4 border-dashed border-[#96C93D]/30">
+                           <h4 className="text-2xl font-black text-[#003359] mb-4">Mission Assignment</h4>
+                           <p className="text-slate-600 mb-6 italic">{DATA.week2.mission}</p>
+                           <button onClick={() => toggle('week2', 'assignment', 7)} className={`w-full py-4 rounded-2xl font-black ${checks.week2.assignment ? 'bg-[#96C93D] text-[#003359]' : 'bg-[#003359] text-white'}`}>Mission Complete</button>
+                        </div>
+                    </div>
+                );
+
+                if (activeTab === 'week3') return (
+                    <div className="space-y-8">
+                        <div className="bg-white p-8 rounded-3xl border-t-8 border-[#96C93D] shadow-sm">
+                            <h2 className="text-3xl font-black text-[#003359] mb-4">The 4 Questions</h2>
+                            <p className="text-slate-600 leading-relaxed italic">{DATA.week3.intro}</p>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            {DATA.week3.qs.map(q => (
+                                <Card key={q.id} title={q.t} checked={checks.week3[q.id]} onToggle={() => toggle('week3', q.id, 6)}>
+                                    <p className="text-slate-600 text-xs">{q.d}</p>
+                                </Card>
+                            ))}
+                        </div>
+                        <div className="bg-[#003359] rounded-3xl p-8 text-white">
+                            <h4 className="text-[#96C93D] text-xs font-black uppercase mb-4">Memory Verse</h4>
+                            <p className="text-xl italic mb-4">{DATA.week3.memory.v}</p>
+                            <p className="text-[#96C93D] font-bold text-sm mb-6">— {DATA.week3.memory.ref}</p>
+                            <button onClick={() => toggle('week3', 'memory', 6)} className={`w-full py-4 rounded-2xl font-black ${checks.week3.memory ? 'bg-[#96C93D] text-[#003359]' : 'bg-white/10'}`}>Memorized</button>
+                        </div>
+                        <div className="bg-white rounded-3xl p-8 border-4 border-dashed border-[#96C93D]/30">
+                           <h4 className="text-2xl font-black text-[#003359] mb-4">Mission Assignment</h4>
+                           <p className="text-slate-600 mb-6 italic">{DATA.week3.mission}</p>
+                           <button onClick={() => toggle('week3', 'assignment', 6)} className={`w-full py-4 rounded-2xl font-black ${checks.week3.assignment ? 'bg-[#96C93D] text-[#003359]' : 'bg-[#003359] text-white'}`}>Mission Complete</button>
+                        </div>
+                    </div>
+                );
+
+                if (activeTab === 'week4') return (
+                    <div className="space-y-8">
+                        <div className="bg-white p-8 rounded-3xl border-t-8 border-[#96C93D] shadow-sm">
+                            <h2 className="text-3xl font-black text-[#003359] mb-4">{DATA.week4.club.h}</h2>
+                            <p className="text-slate-600 text-sm mb-6 italic">{DATA.week4.club.why}</p>
+                            <div className="bg-[#003359] rounded-2xl p-6 text-white text-xs space-y-2 mb-4">
+                                <h4 className="text-[#96C93D] font-black uppercase mb-2 italic">How to Show Up</h4>
+                                {DATA.week4.club.showUp.map((s, i) => <p key={i}>• {s}</p>)}
+                            </div>
+                            <button onClick={() => toggle('week4', 'clubWhy', 6)} className={`w-full py-2 rounded-xl text-xs font-black border-2 ${checks.week4.clubWhy ? 'bg-[#96C93D] border-[#96C93D] text-[#003359]' : 'border-slate-100'}`}>Ready for Club</button>
+                        </div>
+                        <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+                            <h2 className="text-3xl font-black text-[#003359] mb-4">{DATA.week4.camp.h}</h2>
+                            <p className="text-slate-600 text-sm mb-4">{DATA.week4.camp.why}</p>
+                            <div className="bg-slate-50 p-6 rounded-2xl text-xs mb-4">
+                                <h4 className="text-[#003359] font-black uppercase mb-2 italic">How to Show Up</h4>
+                                {DATA.week4.camp.showUp.map((s, i) => <p key={i} className="mb-1">• {s}</p>)}
+                            </div>
+                            <button onClick={() => toggle('week4', 'campWhy', 6)} className={`w-full py-2 rounded-xl text-xs font-black border-2 ${checks.week4.campWhy ? 'bg-[#96C93D] border-[#96C93D] text-[#003359]' : 'border-slate-100'}`}>Ready for Campaigners</button>
+                        </div>
+                        <div className="bg-[#003359] rounded-3xl p-8 text-white">
+                            <h4 className="text-[#96C93D] text-xs font-black uppercase mb-4">Final Memory Verse</h4>
+                            <p className="text-xl italic mb-4">{DATA.week4.memory.v}</p>
+                            <p className="text-[#96C93D] font-bold text-sm mb-6">— {DATA.week4.memory.ref}</p>
+                            <button onClick={() => toggle('week4', 'memory', 6)} className={`w-full py-4 rounded-2xl font-black ${checks.week4.memory ? 'bg-[#96C93D] text-[#003359]' : 'bg-white/10'}`}>Memorized</button>
+                        </div>
+                        <div className="bg-white rounded-3xl p-8 border-4 border-dashed border-[#96C93D]/30">
+                           <h4 className="text-2xl font-black text-[#003359] mb-4">Final Mission</h4>
+                           <p className="text-slate-600 mb-6 italic">{DATA.week4.mission}</p>
+                           <button onClick={() => toggle('week4', 'assignment', 6)} className={`w-full py-4 rounded-2xl font-black ${checks.week4.assignment ? 'bg-[#96C93D] text-[#003359]' : 'bg-[#003359] text-white'}`}>Mission Complete</button>
+                        </div>
+                    </div>
+                );
+            };
+
+            const navItems = [
+                { id: 'overview', t: 'The Vision', i: 'home' },
+                { id: 'week1', t: 'Week 1', i: 'book-open' },
+                { id: 'week2', t: 'Week 2', i: 'target' },
+                { id: 'week3', t: 'Week 3', i: 'users' },
+                { id: 'week4', t: 'Week 4', i: 'star' }
+            ];
+
+            return (
+                <div className="min-h-screen flex">
+                    {/* Sidebar */}
+                    <div className="fixed h-full w-20 md:w-72 bg-[#003359] z-10 hidden sm:flex flex-col p-8">
+                        <div className="flex items-center gap-2 mb-12 cursor-pointer" onClick={() => setActiveTab('overview')}>
+                            <div className="bg-[#96C93D] p-1.5 rounded-lg text-[#003359] font-black italic w-8 h-8 flex items-center justify-center text-center">yl</div>
+                            <div className="hidden md:block leading-none italic"><p className="text-white font-black text-2xl">young</p><p className="text-[#96C93D] font-black text-2xl -mt-1">life</p></div>
+                        </div>
+                        <nav className="space-y-2 flex-1 overflow-y-auto custom-scrollbar">
+                            {navItems.map(n => (
+                                <button key={n.id} onClick={() => setActiveTab(n.id)} className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all ${activeTab === n.id ? 'bg-[#96C93D] text-[#003359] font-black shadow-lg shadow-[#96C93D]/20' : 'text-slate-400 hover:text-white hover:bg-white/5'}`}>
+                                    <Icon name={n.i} /><span className="hidden md:block text-sm">{n.t}</span>
+                                    {progress[n.id] === 100 && <Icon name="check-circle" size={14} className="ml-auto hidden md:block text-[#003359]" />}
+                                </button>
+                            ))}
+                            <div className="pt-6 border-t border-white/10 mt-6">
+                                <a href="https://docs.google.com/document/d/1d8pHwtiNij6wi6OHwjrx_Y-O2y2LORgULpyKWWL_iDg/edit?usp=sharing" target="_blank" className="w-full flex items-center gap-4 p-4 rounded-2xl transition-all text-slate-400 hover:text-[#96C93D] hover:bg-white/5">
+                                    <Icon name="book" className="text-[#96C93D]" /><span className="text-sm font-bold hidden md:block">Training Handbook</span>
+                                </a>
+                            </div>
+                        </nav>
+                    </div>
+
+                    {/* Main */}
+                    <main className="sm:ml-20 md:ml-72 flex-1 p-4 md:p-12 pb-28">
+                        <header className="max-w-5xl mx-auto mb-12 flex flex-col md:flex-row md:items-end justify-between gap-8">
+                            <div>
+                                <div className="flex items-center gap-3 text-[#96C93D] font-black text-xs uppercase tracking-widest mb-3 italic"><span>Mission Path</span><Icon name="chevron-right" size={14} /><span className="text-slate-400 capitalize">{activeTab}</span></div>
+                                <h1 className="text-4xl md:text-6xl font-black text-[#003359] tracking-tighter italic leading-none">{activeTab === 'overview' ? 'The Vision' : navItems.find(n => n.id === activeTab).t}</h1>
+                            </div>
+                            <div className="bg-white p-6 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 flex items-center gap-6 min-w-[300px]">
+                                <div className="flex-1">
+                                    <div className="flex justify-between text-[11px] font-black text-slate-400 mb-2 px-1 uppercase tracking-widest"><span>Leader Readiness</span><span className="text-[#003359]">{Math.round(Object.values(progress).reduce((a,b)=>a+b,0)/4)}%</span></div>
+                                    <div className="h-3 w-full bg-slate-100 rounded-full overflow-hidden p-0.5"><div className="h-full bg-[#96C93D] rounded-full transition-all duration-1000" style={{ width: `${Object.values(progress).reduce((a,b)=>a+b,0)/4}%` }} /></div>
+                                </div>
+                            </div>
+                        </header>
+                        <section className="max-w-5xl mx-auto">{renderContent()}</section>
+                    </main>
+
+                    {/* Mobile Nav */}
+                    <div className="sm:hidden fixed bottom-6 left-6 right-6 bg-[#003359] border border-white/10 shadow-2xl rounded-2xl flex justify-around p-3 z-50">
+                        {navItems.map(n => (<button key={n.id} onClick={() => setActiveTab(n.id)} className={`p-3 rounded-xl ${activeTab === n.id ? 'bg-[#96C93D] text-[#003359]' : 'text-slate-400'}`}><Icon name={n.i} size={24} /></button>))}
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
